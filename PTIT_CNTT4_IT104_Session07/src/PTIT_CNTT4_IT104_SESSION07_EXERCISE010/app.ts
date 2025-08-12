@@ -1,31 +1,51 @@
 console.log("Bài 10: ");
 
 class MenuItem {
-  constructor(public id: number, public name: string, public price: number) {}
+  public id: number;
+  public name: string;
+  public price: number;
+
+  constructor(id: number, name: string, price: number) {
+    this.id = id;
+    this.name = name;
+    this.price = price;
+  }
 }
 
 class Table {
-  constructor(
-    public id: number,
-    public capacity: number,
-    public available: boolean = true
-  ) {}
+  public id: number;
+  public capacity: number;
+  public available: boolean;
+
+  constructor(id: number, capacity: number, available: boolean = true) {
+    this.id = id;
+    this.capacity = capacity;
+    this.available = available;
+  }
 }
 
 class Reservation {
-  constructor(
-    public id: number,
-    public customerName: string,
-    public tableId: number
-  ) {}
+  public id: number;
+  public customerName: string;
+  public tableId: number;
+
+  constructor(id: number, customerName: string, tableId: number) {
+    this.id = id;
+    this.customerName = customerName;
+    this.tableId = tableId;
+  }
 }
 
 class Order {
-  constructor(
-    public id: number,
-    public tableId: number,
-    public items: MenuItem[]
-  ) {}
+  public id: number;
+  public tableId: number;
+  public items: MenuItem[];
+
+  constructor(id: number, tableId: number, items: MenuItem[]) {
+    this.id = id;
+    this.tableId = tableId;
+    this.items = items;
+  }
 
   getTotal(): number {
     return this.items.reduce((sum, item) => sum + item.price, 0);
@@ -107,9 +127,9 @@ class Restaurant {
 
 const myRestaurant = new Restaurant();
 
-myRestaurant.addMenuItem(new MenuItem(1, "Mì tôm 2 t rứng", 10000));
+myRestaurant.addMenuItem(new MenuItem(1, "Mì tôm 2 trứng", 10000));
 myRestaurant.addMenuItem(new MenuItem(2, "Bánh mì rambo", 55000));
-myRestaurant.addMenuItem(new MenuItem(3, "matcha đá xay(ko đá)", 20000));
+myRestaurant.addMenuItem(new MenuItem(3, "Matcha đá xay (ko đá)", 20000));
 myRestaurant.addTable(new Table(1, 4));
 myRestaurant.addTable(new Table(2, 2));
 myRestaurant.makeReservation("Jiren", 1);
